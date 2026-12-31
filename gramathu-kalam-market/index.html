@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FBF6EC" />
+    <title>பண்டமாற்று வணிகம் — Pandamartru Vanigam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Header -->
+      <header class="top-header" id="topHeader">
+        <div class="header-inner">
+          <a href="#home" class="brand" id="brandLink" aria-label="பண்டமாற்று வணிகம் — Pandamartru Vanigam Home">
+            <img src="./images/emblem.png" alt="பண்டமாற்று வணிகம் emblem" class="brand-emblem" width="58" height="36" />
+            <span class="brand-text">
+              <span data-i18n="brandTop">Pandamartru</span>
+              <span data-i18n="brandBottom">Vanigam</span>
+            </span>
+          </a>
+
+          <div class="header-actions">
+            <div class="lang-toggle" role="group" aria-label="Language">
+              <button type="button" class="lang-btn" data-lang="ta" aria-pressed="false">தமிழ்</button>
+              <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+            </div>
+            <button type="button" class="icon-admin-btn" id="headerAdminBtn" aria-label="Admin edit panel" title="Admin">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </button>
+            <button type="button" class="signin-pill" id="authBtn">Sign in</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Views -->
+      <main id="mainContent" class="main-content">
+        <!-- HOME VIEW -->
+        <section id="view-home" class="view active" aria-label="Home">
+          <!-- Search Bar -->
+          <div class="search-wrap">
+            <label for="searchInput" class="visually-hidden" data-i18n="searchPlaceholder">Search name or code</label>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search name or code"
+              autocomplete="off"
+              enterkeyhint="search"
+            />
+            <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Delivery PIN Strip -->
+          <button type="button" class="pin-bar" id="pinBarBtn">
+            <span class="pin-bar-left">
+              <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <span class="pin-label" id="pinBarText">
+                <span class="pin-muted" data-i18n="deliverTo">Deliver to</span>
+                <strong id="pinValue">Enter PIN code</strong>
+              </span>
+            </span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+          </button>
+
+          <!-- Hero Poster Carousel -->
+          <section class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="Featured posters">
+            <div class="hero-track" id="heroTrack" tabindex="0" role="group" aria-label="Promotional posters"></div>
+            <button type="button" class="hero-nav hero-nav-prev" id="heroPrev" aria-label="Previous poster">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <button type="button" class="hero-nav hero-nav-next" id="heroNext" aria-label="Next poster">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+            <div class="hero-dots" id="heroDots" role="group" aria-label="Choose a poster"></div>
+            <p class="visually-hidden" role="status" aria-live="polite" id="heroStatus"></p>
+          </section>
+
+          <!-- Category Single-Row Rotary Carousel -->
+          <div class="category-strip-wrap" id="categoryRotaryWrap" aria-roledescription="carousel" aria-label="Categories">
+            <div class="category-strip-header">
+              <span class="category-strip-heading" data-i18n="navCategories">Categories</span>
+              <div class="category-header-actions">
+                <button type="button" class="category-see-all" data-goto-tab="categories" id="seeAllCategoriesBtn">See all →</button>
+              </div>
+            </div>
+            <div class="category-rotary-shell">
+              <button type="button" class="cat-rotary-btn cat-rotary-prev" id="catPrevBtn" aria-label="Previous categories">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+              <div class="category-strip" id="categoryStrip" role="group" aria-label="Filter by category" tabindex="0"></div>
+              <button type="button" class="cat-rotary-btn cat-rotary-next" id="catNextBtn" aria-label="Next categories">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pongal Picks Carousel -->
+          <section class="section-block carousel" id="pongalPicksSection" aria-roledescription="carousel" aria-labelledby="pongalPicksHeading">
+            <div class="section-header">
+              <h2 id="pongalPicksHeading" class="section-title" data-i18n="pongalPicks">Pongal picks</h2>
+              <div class="carousel-controls">
+                <button type="button" class="carousel-btn" data-direction="previous" id="carouselPrev" aria-label="Previous items">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+                <button type="button" class="carousel-btn" data-direction="next" id="carouselNext" aria-label="Next items">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="carousel-track" id="pongalTrack" tabindex="0" role="group" aria-label="Pongal picks slides"></div>
+            <div class="carousel-markers" id="carouselMarkers" role="group" aria-label="Choose a Pongal pick"></div>
+            <p class="visually-hidden" role="status" aria-live="polite" id="carouselStatus"></p>
+          </section>
+
+          <!-- On the Market 2-Column Grid -->
+          <section class="section-block" id="marketSection" aria-labelledby="marketHeading">
+            <div class="section-header section-header-grid">
+              <div>
+                <h2 id="marketHeading" class="section-title" data-i18n="onTheMarket">On the market</h2>
+                <p class="section-sub" id="marketCount">6 products</p>
+              </div>
+              <button type="button" class="filter-btn" id="openFilterBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                  <path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0" />
+                  <circle cx="16" cy="7" r="2" />
+                  <circle cx="10" cy="12" r="2" />
+                  <circle cx="18" cy="17" r="2" />
+                </svg>
+                <span data-i18n="filter">Filter</span>
+                <span class="filter-badge" id="filterBadge" hidden></span>
+              </button>
+            </div>
+
+            <div class="active-chips" id="activeChips" hidden></div>
+            <div class="product-grid-container">
+              <div class="product-grid" id="marketGrid"></div>
+            </div>
+            <!-- Advertisement 4-Poster Carousel (Bottom of Products) -->
+            <div class="ad-slot" id="productsAdSlot"></div>
+          </section>
+        </section>
+
+        <!-- CATEGORIES VIEW -->
+        <section id="view-categories" class="view" aria-labelledby="categoriesHeading" hidden>
+          <div class="view-intro">
+            <h1 id="categoriesHeading" class="section-title view-title" data-i18n="categoriesTitle">Shop by category</h1>
+            <p class="section-sub" data-i18n="categoriesSub">13 village pantry, fresh, handmade, and homemade categories.</p>
+          </div>
+          <div class="categories-grid" id="categoriesList"></div>
+          <!-- Advertisement 4-Poster Carousel (Bottom of Categories) -->
+          <div class="ad-slot" id="categoriesAdSlot"></div>
+        </section>
+
+        <!-- MAKERS / VENDORS VIEW -->
+        <section id="view-makers" class="view" aria-labelledby="makersHeading" hidden>
+          <div id="vendorsDirectory">
+            <div class="view-intro vendors-intro-row">
+              <div>
+                <h1 id="makersHeading" class="section-title view-title" data-i18n="makersTitle">Village vendors</h1>
+                <p class="section-sub" data-i18n="makersSub">Browse products directly from 12 trusted farms, kitchens, and makers.</p>
+              </div>
+              <button type="button" class="btn-outline vendor-login-trigger" id="vendorPortalBtn">Vendor Login</button>
+            </div>
+            <div class="vendors-grid" id="makersList"></div>
+          </div>
+          <div id="vendorStorefront" hidden></div>
+        </section>
+
+        <!-- BASKET VIEW -->
+        <section id="view-basket" class="view" aria-labelledby="basketHeading" hidden>
+          <div class="view-intro">
+            <h1 id="basketHeading" class="section-title view-title" data-i18n="basketTitle">Your basket</h1>
+          </div>
+          <div id="basketContent"></div>
+        </section>
+
+        <!-- MY ORDERS VIEW -->
+        <section id="view-orders" class="view" aria-labelledby="ordersHeading" hidden>
+          <div class="view-intro">
+            <h1 id="ordersHeading" class="section-title view-title" data-i18n="ordersTitle">My Orders</h1>
+          </div>
+          <div id="ordersContent"></div>
+        </section>
+
+        <!-- Site Footer (Admin Editable) -->
+        <footer class="site-footer" id="siteFooter"></footer>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav" aria-label="Primary">
+        <button type="button" class="nav-item active" data-tab="home" aria-current="page">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z" />
+          </svg>
+          <span class="nav-label" data-i18n="navHome">Home</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="categories">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+            <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+            <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+            <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
+          </svg>
+          <span class="nav-label" data-i18n="navCategories">Categories</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="makers">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9.5" cy="8.5" r="3" />
+            <path d="M4 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" />
+            <circle cx="17" cy="9.5" r="2.2" />
+            <path d="M16.5 14.3c2 .3 3.5 1.8 3.5 4.2" />
+          </svg>
+          <span class="nav-label" data-i18n="navMakers">Makers</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="basket">
+          <span class="nav-icon-wrap">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 10h14l-1.3 8.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8L5 10Z" />
+              <path d="M9 10 11 5M15 10l-2-5" />
+            </svg>
+            <span class="nav-badge" id="basketBadge" hidden>0</span>
+          </span>
+          <span class="nav-label" data-i18n="navBasket">Basket</span>
+        </button>
+
+        <button type="button" class="nav-item" data-tab="orders">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h12v18l-2.2-1.5L13.5 21 12 19.5 10.5 21 8.2 19.5 6 21V3Z" />
+            <path d="M9 8h6M9 12h6M9 16h3.5" />
+          </svg>
+          <span class="nav-label" data-i18n="navOrders">My Orders</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Delivery Address, GPS & Google Maps Modal Dialog -->
+    <dialog id="pinDialog" class="sheet-dialog address-dialog" closedby="any" aria-labelledby="pinDialogTitle">
+      <div class="dialog-handle" aria-hidden="true"></div>
+      <div class="dialog-header">
+        <h1 id="pinDialogTitle" class="dialog-title" data-i18n="pinTitle">Delivery address &amp; location</h1>
+        <button type="button" class="icon-close-btn" data-close-dialog="pinDialog" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="dialog-sub" data-i18n="pinSub">Use GPS location, edit your full delivery address, or pick a Tamil Nadu PIN code.</p>
+
+      <div class="gps-actions-row">
+        <button type="button" class="btn-outline gps-btn" id="useGpsBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+            <circle cx="12" cy="12" r="8" />
+          </svg>
+          <span id="useGpsLabel" data-i18n="useGps">Use current GPS location</span>
+        </button>
+        <a id="openMapsLink" class="maps-open-btn" href="https://www.google.com/maps/search/?api=1&query=Tamil+Nadu" target="_blank" rel="noopener noreferrer" data-i18n="openInMaps">Open in Google Maps ↗</a>
+      </div>
+      <p class="gps-status" id="gpsStatus" role="status" aria-live="polite" hidden></p>
+
+      <div class="map-card-preview" id="mapPreviewWrap" hidden>
+        <div class="map-card-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          <span id="mapQueryText" class="map-query-text">Tamil Nadu</span>
+        </div>
+        <a id="mapCardOpenLink" class="copy-mini-btn" style="text-decoration:none; display:inline-flex; align-items:center;" href="https://www.google.com/maps/search/?api=1&query=Tamil+Nadu" target="_blank" rel="noopener noreferrer">View Map ↗</a>
+      </div>
+
+      <form id="pinForm" class="dialog-form" novalidate>
+        <div class="addr-tag-row" role="group" aria-label="Address label">
+          <button type="button" class="chip-btn addr-tag-btn" data-addr-tag="Home" aria-pressed="true" data-i18n="addrHome">Home</button>
+          <button type="button" class="chip-btn addr-tag-btn" data-addr-tag="Work" aria-pressed="false" data-i18n="addrWork">Work</button>
+          <button type="button" class="chip-btn addr-tag-btn" data-addr-tag="Other" aria-pressed="false" data-i18n="addrOther">Other</button>
+        </div>
+
+        <div class="admin-two-col">
+          <div>
+            <label for="addrNameInput" class="field-label" data-i18n="addrName">Recipient name</label>
+            <input id="addrNameInput" type="text" class="text-field" autocomplete="name" placeholder="e.g. Kavitha Raman" />
+          </div>
+          <div>
+            <label for="addrPhoneInput" class="field-label" data-i18n="addrPhone">Mobile number</label>
+            <input id="addrPhoneInput" type="tel" class="text-field" autocomplete="tel" placeholder="+91 98400 12345" />
+          </div>
+        </div>
+
+        <label for="addrStreetInput" class="field-label" data-i18n="addrStreet">House / Flat / Street address</label>
+        <textarea id="addrStreetInput" rows="2" class="text-field" autocomplete="street-address" placeholder="Door No., Street name, Colony"></textarea>
+
+        <div class="admin-two-col">
+          <div>
+            <label for="addrLandmarkInput" class="field-label" data-i18n="addrLandmark">Landmark (optional)</label>
+            <input id="addrLandmarkInput" type="text" class="text-field" placeholder="Near temple / bus stop" />
+          </div>
+          <div>
+            <label for="addrCityInput" class="field-label" data-i18n="addrCity">Area / City</label>
+            <input id="addrCityInput" type="text" class="text-field" placeholder="e.g. Mylapore, Chennai" />
+          </div>
+        </div>
+
+        <label for="pinInput" class="field-label">PIN code</label>
+        <input
+          id="pinInput"
+          name="pin"
+          type="text"
+          inputmode="numeric"
+          maxlength="6"
+          pattern="[0-9]{6}"
+          autocomplete="postal-code"
+          class="text-field"
+          placeholder="e.g. 600004"
+          autofocus
+        />
+        <p class="field-error" id="pinError" role="alert" hidden></p>
+        <div class="quick-pins">
+          <button type="button" class="chip-btn" data-pin="600004">600004 · Mylapore</button>
+          <button type="button" class="chip-btn" data-pin="641001">641001 · Coimbatore</button>
+          <button type="button" class="chip-btn" data-pin="625001">625001 · Madurai</button>
+        </div>
+
+        <label for="addrMapUrlInput" class="field-label" data-i18n="addrMapUrl">Google Maps link (optional)</label>
+        <input id="addrMapUrlInput" type="url" class="text-field" placeholder="https://maps.google.com/?q=..." />
+
+        <button type="submit" class="btn-primary btn-block" data-i18n="pinCheck">Save address</button>
+      </form>
+    </dialog>
+
+    <!-- Sign In Modal Dialog -->
+    <dialog id="authDialog" class="sheet-dialog" closedby="any" aria-labelledby="authDialogTitle">
+      <div class="dialog-handle" aria-hidden="true"></div>
+      <div class="dialog-header">
+        <h1 id="authDialogTitle" class="dialog-title" data-i18n="signInTitle">Sign in to Pandamartru Vanigam</h1>
+        <button type="button" class="icon-close-btn" data-close-dialog="authDialog" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="authDialogBody"></div>
+    </dialog>
+
+    <!-- Filter & Sort Modal Dialog -->
+    <dialog id="filterDialog" class="sheet-dialog" closedby="any" aria-labelledby="filterDialogTitle">
+      <div class="dialog-handle" aria-hidden="true"></div>
+      <div class="dialog-header">
+        <h1 id="filterDialogTitle" class="dialog-title" data-i18n="filterTitle">Filter &amp; sort</h1>
+        <button type="button" class="icon-close-btn" data-close-dialog="filterDialog" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="filterForm" class="dialog-form">
+        <fieldset class="fieldset">
+          <legend class="field-label" data-i18n="sortBy">Sort by</legend>
+          <div class="radio-group">
+            <label class="radio-row"><input type="radio" name="sort" value="featured" checked /> <span data-i18n="sortFeatured">Featured</span></label>
+            <label class="radio-row"><input type="radio" name="sort" value="price-asc" /> <span data-i18n="sortPriceLow">Price: Low to high</span></label>
+            <label class="radio-row"><input type="radio" name="sort" value="price-desc" /> <span data-i18n="sortPriceHigh">Price: High to low</span></label>
+            <label class="radio-row"><input type="radio" name="sort" value="name-asc" /> <span data-i18n="sortName">Name: A–Z</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend class="field-label" data-i18n="vendorFilterLabel">Vendor</legend>
+          <select id="filterVendorSelect" class="text-field" style="margin-block-start: 0.45rem;"></select>
+        </fieldset>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="filterPongalOnly" />
+          <span data-i18n="onlyPongal">Pongal picks only</span>
+        </label>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn-outline" id="clearFiltersBtn" data-i18n="clearAll">Clear all</button>
+          <button type="submit" class="btn-primary" data-i18n="applyFilters">Show results</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Product Detail Modal Dialog -->
+    <dialog id="productDialog" class="sheet-dialog product-dialog" closedby="any" aria-labelledby="productDialogTitle">
+      <div class="dialog-handle" aria-hidden="true"></div>
+      <div id="productDialogContent"></div>
+    </dialog>
+
+    <!-- Floating Support Pill -->
+    <button type="button" class="support-fab" id="supportFab" aria-label="Support">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+      </svg>
+      <span data-i18n="support">Support</span>
+    </button>
+
+    <!-- Support Dialog -->
+    <dialog id="supportDialog" class="sheet-dialog" closedby="any" aria-labelledby="supportDialogTitle">
+      <div class="dialog-handle" aria-hidden="true"></div>
+      <div class="dialog-header">
+        <h1 id="supportDialogTitle" class="dialog-title" data-i18n="supportTitle">Pandamartru Vanigam Support</h1>
+        <button type="button" class="icon-close-btn" data-close-dialog="supportDialog" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="dialog-sub" data-i18n="supportSub">Need help with a multi-vendor order, bulk Pongal basket, or becoming a seller?</p>
+      <div class="support-box">
+        <div class="meta-k" data-i18n="supportCall">WhatsApp &amp; Phone</div>
+        <div class="support-phone" id="supportPhoneText">+91 70108 57059</div>
+        <div class="order-meta" data-i18n="supportHours">Daily · 8:00 AM – 8:00 PM IST</div>
+      </div>
+      <p class="dialog-sub" style="margin-block: 0.75rem 1rem;" data-i18n="supportNote">Orders from multiple vendors are consolidated or dispatched directly from each village seller with live tracking.</p>
+      <button type="button" class="btn-primary btn-block" data-close-dialog="supportDialog" data-i18n="close">Close</button>
+    </dialog>
+
+    <!-- Payment QR & Transaction ID Modal Dialog -->
+    <dialog id="paymentDialog" class="sheet-dialog payment-dialog" closedby="any" aria-labelledby="paymentDialogTitle">
+      <div class="dialog-handle" aria-hidden="true"></div>
+      <div class="dialog-header">
+        <h1 id="paymentDialogTitle" class="dialog-title" data-i18n="payTitle">Complete payment</h1>
+        <button type="button" class="icon-close-btn" data-close-dialog="paymentDialog" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="paymentDialogBody"></div>
+    </dialog>
+
+    <!-- Admin Edit Panel Dialog -->
+    <dialog id="adminDialog" class="sheet-dialog admin-dialog" closedby="any" aria-labelledby="adminDialogTitle">
+      <div class="dialog-handle" aria-hidden="true"></div>
+      <div class="dialog-header">
+        <h1 id="adminDialogTitle" class="dialog-title">Admin Edit</h1>
+        <button type="button" class="icon-close-btn" data-close-dialog="adminDialog" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="adminDialogBody"></div>
+    </dialog>
+
+    <!-- Vendor Portal Dialog -->
+    <dialog id="vendorDialog" class="sheet-dialog admin-dialog" closedby="any" aria-labelledby="vendorDialogTitle">
+      <div class="dialog-handle" aria-hidden="true"></div>
+      <div class="dialog-header">
+        <h1 id="vendorDialogTitle" class="dialog-title">Vendor Portal</h1>
+        <button type="button" class="icon-close-btn" data-close-dialog="vendorDialog" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="vendorDialogBody"></div>
+    </dialog>
+
+    <!-- Printable PDF Bill Preview Dialog -->
+    <dialog id="billDialog" class="sheet-dialog bill-dialog" closedby="any" aria-labelledby="billDialogTitle">
+      <div class="dialog-handle" aria-hidden="true"></div>
+      <div class="dialog-header">
+        <h1 id="billDialogTitle" class="dialog-title">Order Bill / Invoice</h1>
+        <button type="button" class="icon-close-btn" data-close-dialog="billDialog" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="billDialogBody"></div>
+    </dialog>
+
+    <!-- Toast Live Region -->
+    <div class="toast-region" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
